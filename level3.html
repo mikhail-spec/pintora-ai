@@ -1,0 +1,685 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>PINTORA — Платежи через Telegram-бот · 35M+ точек</title>
+<meta name="description" content="Принимай оплату в Telegram за 2 минуты. 35M+ торговых точек по всему миру. Без интеграций, без терминалов.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root, [data-theme="dark"] {
+    --bg:        #070707;
+    --bg2:       #101624;
+    --bg3:       #1b1d20;
+    --bg-card:   rgba(27,29,32,0.55);
+    --text1:     #ECECF4;
+    --text2:     #C6C6D4;
+    --text3:     #908C93;
+    --text4:     #737381;
+    --accent:    #7fceff;
+    --accent-2:  #4FA8E8;
+    --line:      rgba(255,255,255,0.08);
+    --line-2:    rgba(255,255,255,0.04);
+    --glass-bg:  rgba(255,255,255,0.04);
+    --glass-stroke: rgba(255,255,255,0.10);
+    --shadow:    0 8px 32px rgba(0,0,0,0.5), 0 1px 3px rgba(0,0,0,0.3);
+    --grad-1:    linear-gradient(135deg,#7fceff 0%,#4FA8E8 50%,#101624 100%);
+    --blob-1:    rgba(127,206,255,0.30);
+    --blob-2:    rgba(79,168,232,0.22);
+    --blob-3:    rgba(127,206,255,0.14);
+  }
+  [data-theme="light"] {
+    --bg:        #FFFFFF;
+    --bg2:       #F7F7F8;
+    --bg3:       #EFEFF1;
+    --bg-card:   rgba(255,255,255,0.7);
+    --text1:     #101624;
+    --text2:     #323238;
+    --text3:     #737381;
+    --text4:     #9999AA;
+    --accent:    #1E88E5;
+    --accent-2:  #0D6EBD;
+    --line:      rgba(0,0,0,0.07);
+    --line-2:    rgba(0,0,0,0.04);
+    --glass-bg:  rgba(255,255,255,0.6);
+    --glass-stroke: rgba(0,0,0,0.06);
+    --shadow:    0 1px 3px rgba(0,0,0,0.04), 0 12px 40px rgba(16,22,36,0.08);
+    --blob-1:    rgba(30,136,229,0.18);
+    --blob-2:    rgba(127,206,255,0.20);
+    --blob-3:    rgba(13,110,189,0.10);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg); color: var(--text1);
+    font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    font-size: 15px; line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    transition: background 250ms, color 250ms;
+  }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; cursor: pointer; border: 0; background: none; color: inherit; }
+  /* ───── TOPBAR ───── */
+  .topbar { position: sticky; top: 0; z-index: 100; background: color-mix(in srgb,var(--bg) 65%,transparent); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-bottom: 1px solid var(--line); }
+  .level-bar { display: none; }
+  .topbar-inner { max-width: 1280px; margin: 0 auto; padding: 14px 24px; display: flex; align-items: center; gap: 24px; }
+  .logo { font-family: 'Onest', sans-serif; font-weight: 700; font-size: 22px; letter-spacing: -0.02em; color: var(--text1); display: inline-flex; align-items: center; gap: 8px; }
+  .logo-mark { width: 28px; height: 28px; border-radius: 8px; background: var(--grad-1); display: inline-flex; align-items: center; justify-content: center; color: #fff; font-weight: 800; font-size: 14px; font-family: 'Montserrat', sans-serif; }
+  .nav { display: flex; gap: 28px; flex: 1; }
+  .nav a { font-size: 14px; color: var(--text3); font-weight: 500; transition: color 200ms; }
+  .nav a:hover { color: var(--text1); }
+  .actions { display: flex; gap: 8px; align-items: center; }
+  .selector { background: transparent; color: var(--text3); border: 1px solid var(--line); padding: 7px 12px 7px 14px; border-radius: 100px; font-size: 13px; font-weight: 500; cursor: pointer; appearance: none; -webkit-appearance: none; padding-right: 28px; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'><path d='M1 1l4 4 4-4' stroke='%23908C93' stroke-width='1.5' fill='none'/></svg>"); background-repeat: no-repeat; background-position: right 10px center; }
+  .icon-btn { width: 36px; height: 36px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; color: var(--text3); transition: all 180ms; border: 1px solid transparent; }
+  .icon-btn:hover { color: var(--text1); background: var(--bg2); }
+  .btn { display: inline-flex; align-items: center; gap: 6px; padding: 10px 18px; font-size: 14px; font-weight: 600; border-radius: 100px; transition: all 200ms; white-space: nowrap; font-family: 'Montserrat', sans-serif; }
+  .btn-primary { background: var(--accent); color: var(--bg); }
+  .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 8px 28px color-mix(in srgb,var(--accent) 35%,transparent); }
+  .btn-ghost { color: var(--text2); border: 1px solid var(--line); }
+  .btn-ghost:hover { background: var(--glass-bg); border-color: var(--glass-stroke); color: var(--text1); }
+
+  /* ───── HERO ───── */
+  .hero { position: relative; padding: 80px 24px 88px; overflow: hidden; }
+  .hero-grid { max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: 1.15fr 1fr; gap: 60px; align-items: center; position: relative; z-index: 1; }
+  .blob { position: absolute; border-radius: 50%; filter: blur(110px); pointer-events: none; z-index: 0; animation: float 24s ease-in-out infinite; }
+  .blob-1 { width: 560px; height: 560px; background: var(--blob-1); top: -120px; left: -140px; }
+  .blob-2 { width: 480px; height: 480px; background: var(--blob-2); top: 80px; right: -160px; animation-delay: -8s; }
+  .blob-3 { width: 380px; height: 380px; background: var(--blob-3); bottom: -160px; left: 35%; animation-delay: -16s; }
+  @keyframes float { 0%,100% { transform: translate(0,0) scale(1); } 33% { transform: translate(40px,-30px) scale(1.05); } 66% { transform: translate(-30px,20px) scale(0.95); } }
+  .pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; background: var(--glass-bg); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid var(--glass-stroke); border-radius: 100px; font-size: 13px; font-weight: 500; color: var(--text2); margin-bottom: 24px; }
+  .pill-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); animation: pulse 2s infinite; box-shadow: 0 0 12px var(--accent); }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
+  h1 { font-family: 'Montserrat', sans-serif; font-size: clamp(40px,5.4vw,64px); line-height: 1.04; font-weight: 700; letter-spacing: -0.025em; margin-bottom: 20px; }
+  h1 .grad { background: linear-gradient(135deg,var(--accent) 0%,var(--accent-2) 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+  .hero-sub { font-size: clamp(16px,1.6vw,18px); color: var(--text2); max-width: 520px; line-height: 1.55; margin-bottom: 32px; }
+  .hero-cta { display: flex; gap: 10px; flex-wrap: wrap; }
+  .hero-metrics { display: flex; gap: 0; margin-top: 48px; padding: 6px 14px; background: var(--glass-bg); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid var(--glass-stroke); border-radius: 100px; box-shadow: var(--shadow); width: fit-content; flex-wrap: wrap; }
+  .metric { padding: 10px 22px; border-right: 1px solid var(--line); }
+  .metric:last-child { border-right: 0; }
+  .metric-num { font-family: 'Onest', sans-serif; font-size: 22px; font-weight: 700; letter-spacing: -0.02em; color: var(--text1); }
+  .metric-label { font-size: 11px; color: var(--text3); margin-top: 2px; text-transform: uppercase; letter-spacing: 0.04em; }
+
+  /* ───── BOT MOCKUP ───── */
+  .mockup-wrap { position: relative; }
+  .phone { background: linear-gradient(180deg,var(--bg2),var(--bg3)); border: 1px solid var(--glass-stroke); border-radius: 32px; box-shadow: var(--shadow); padding: 16px; max-width: 420px; margin-left: auto; backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
+  .phone-bar { display: flex; align-items: center; gap: 10px; padding: 8px 12px 16px; border-bottom: 1px solid var(--line); }
+  .phone-avatar { width: 36px; height: 36px; border-radius: 50%; background: var(--grad-1); display: inline-flex; align-items: center; justify-content: center; font-weight: 700; color: #fff; font-size: 13px; }
+  .phone-name { font-weight: 600; font-size: 14px; }
+  .phone-status { font-size: 11px; color: var(--text3); display: flex; align-items: center; gap: 4px; }
+  .phone-status::before { content: ''; width: 6px; height: 6px; background: #28C840; border-radius: 50%; box-shadow: 0 0 6px #28C840; }
+  .chat { padding: 18px 8px; display: flex; flex-direction: column; gap: 10px; }
+  .bubble { max-width: 78%; padding: 10px 14px; border-radius: 16px; font-size: 13px; line-height: 1.45; animation: bub 500ms ease-out backwards; }
+  .bubble.bot { background: var(--bg3); color: var(--text2); border-bottom-left-radius: 4px; }
+  .bubble.me { background: var(--accent); color: var(--bg2); align-self: flex-end; border-bottom-right-radius: 4px; font-weight: 500; }
+  .bubble:nth-child(1) { animation-delay: 0.1s; }
+  .bubble:nth-child(2) { animation-delay: 0.6s; }
+  .bubble:nth-child(3) { animation-delay: 1.2s; }
+  .bubble:nth-child(4) { animation-delay: 1.8s; }
+  .bubble:nth-child(5) { animation-delay: 2.4s; }
+  @keyframes bub { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  .pay-card { background: var(--bg); border: 1px solid var(--accent); border-radius: 16px; padding: 14px 16px; margin: 4px 0; box-shadow: 0 0 24px color-mix(in srgb,var(--accent) 30%,transparent); }
+  .pay-card-row { display: flex; justify-content: space-between; align-items: center; }
+  .pay-card-merchant { font-weight: 600; font-size: 13px; }
+  .pay-card-amount { font-family: 'Onest', sans-serif; font-weight: 700; font-size: 18px; color: var(--accent); }
+  .pay-card-status { font-size: 11px; color: var(--text3); margin-top: 4px; display: flex; align-items: center; gap: 4px; }
+  .pay-card-status::before { content: '✓'; color: #28C840; font-weight: 700; }
+
+  /* ───── SECTIONS ───── */
+  section { padding: 96px 24px; position: relative; }
+  .container { max-width: 1280px; margin: 0 auto; }
+  .section-head { text-align: center; max-width: 720px; margin: 0 auto 64px; }
+  .eyebrow { display: inline-block; font-size: 12px; font-weight: 600; color: var(--accent); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 14px; padding: 4px 12px; background: var(--glass-bg); border: 1px solid var(--glass-stroke); border-radius: 100px; }
+  h2 { font-family: 'Montserrat', sans-serif; font-size: clamp(32px,4.4vw,52px); line-height: 1.1; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 16px; }
+  .section-sub { font-size: 17px; color: var(--text3); line-height: 1.55; }
+
+  /* ───── 3 STEPS ───── */
+  .steps { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
+  .step { background: var(--glass-bg); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid var(--glass-stroke); border-radius: 24px; padding: 36px 32px; transition: transform 300ms,border-color 300ms; }
+  .step:hover { transform: translateY(-4px); border-color: var(--accent); }
+  .step-num { width: 40px; height: 40px; border-radius: 50%; background: var(--grad-1); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 16px; margin-bottom: 18px; font-family: 'Onest', sans-serif; }
+  .step h3 { font-size: 20px; font-weight: 600; margin-bottom: 8px; }
+  .step p { font-size: 14px; color: var(--text3); }
+
+  /* ───── BENTO ───── */
+  .bento { display: grid; grid-template-columns: repeat(6,1fr); grid-auto-rows: 200px; gap: 16px; }
+  .bento-cell { background: var(--glass-bg); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid var(--glass-stroke); border-radius: 24px; padding: 28px; overflow: hidden; position: relative; transition: border-color 250ms; }
+  .bento-cell:hover { border-color: var(--accent); }
+  .bento-1 { grid-column: span 4; grid-row: span 2; }
+  .bento-2 { grid-column: span 2; grid-row: span 1; }
+  .bento-3 { grid-column: span 2; grid-row: span 1; }
+  .bento-4 { grid-column: span 2; grid-row: span 1; }
+  .bento-5 { grid-column: span 2; grid-row: span 1; }
+  .bento-6 { grid-column: span 2; grid-row: span 1; }
+  .bento h4 { font-size: 18px; font-weight: 600; margin-bottom: 8px; }
+  .bento p { font-size: 13px; color: var(--text3); line-height: 1.5; }
+  .bento-1 h4 { font-size: 28px; line-height: 1.15; max-width: 380px; }
+  .bento-1 p { font-size: 15px; max-width: 420px; margin-top: 12px; }
+  .bento-icon { width: 36px; height: 36px; border-radius: 10px; background: var(--grad-1); display: inline-flex; align-items: center; justify-content: center; color: #fff; font-size: 16px; margin-bottom: 16px; }
+
+  /* ───── LOGO MARQUEE ───── */
+  .logos-wrap { padding: 40px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); overflow: hidden; }
+  .logos-label { text-align: center; font-size: 12px; color: var(--text4); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 24px; }
+  .marquee { display: flex; overflow: hidden; mask-image: linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent); -webkit-mask-image: linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent); }
+  .marquee-track { display: flex; gap: 56px; animation: marquee 32s linear infinite; flex-shrink: 0; padding-right: 56px; }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-100%); } }
+  .logo-item { font-family: 'Onest', sans-serif; font-weight: 600; font-size: 18px; color: var(--text3); white-space: nowrap; opacity: 0.6; }
+
+  /* ───── PRICING ───── */
+  .pricing { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
+  .price-card { background: var(--glass-bg); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid var(--glass-stroke); border-radius: 24px; padding: 36px 32px; display: flex; flex-direction: column; gap: 18px; transition: border-color 250ms; }
+  .price-card:hover { border-color: var(--accent); }
+  .price-card.featured { border-color: var(--accent); background: linear-gradient(180deg,color-mix(in srgb,var(--accent) 8%,var(--glass-bg)),var(--glass-bg)); position: relative; }
+  .featured-tag { position: absolute; top: -10px; right: 24px; background: var(--accent); color: var(--bg2); font-size: 10px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; padding: 4px 12px; border-radius: 100px; }
+  .price-name { font-size: 12px; font-weight: 600; color: var(--text3); text-transform: uppercase; letter-spacing: 0.08em; }
+  .price-amount { font-family: 'Onest', sans-serif; font-size: 44px; font-weight: 700; letter-spacing: -0.02em; line-height: 1; }
+  .price-amount sub { font-size: 14px; font-weight: 500; color: var(--text3); margin-left: 4px; }
+  .price-desc { color: var(--text3); font-size: 14px; }
+  .price-features { list-style: none; padding: 16px 0; border-top: 1px solid var(--line); flex: 1; }
+  .price-features li { padding: 7px 0; font-size: 13px; display: flex; gap: 10px; align-items: flex-start; color: var(--text2); }
+  .price-features li::before { content: '✓'; color: var(--accent); font-weight: 700; flex-shrink: 0; font-size: 14px; }
+
+  /* ───── FAQ ───── */
+  .faq { max-width: 800px; margin: 0 auto; }
+  details { border-bottom: 1px solid var(--line); padding: 22px 0; }
+  summary { font-weight: 600; font-size: 17px; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; user-select: none; color: var(--text1); }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: '+'; font-size: 24px; font-weight: 300; color: var(--text3); transition: transform 200ms; }
+  details[open] summary::after { transform: rotate(45deg); color: var(--accent); }
+  details p { color: var(--text3); margin-top: 14px; line-height: 1.65; font-size: 14px; }
+
+  /* ───── CTA ───── */
+  .cta-final { background: linear-gradient(135deg,var(--bg2) 0%,var(--bg3) 100%); border: 1px solid var(--glass-stroke); border-radius: 32px; padding: 80px 48px; text-align: center; margin: 0 24px 96px; position: relative; overflow: hidden; }
+  .cta-final::before { content: ''; position: absolute; inset: -50%; background: radial-gradient(circle,var(--blob-1) 0%,transparent 60%); animation: float 20s ease-in-out infinite; pointer-events: none; }
+  .cta-final > * { position: relative; z-index: 1; }
+  .cta-final h2 { font-size: clamp(32px,4.4vw,48px); margin-bottom: 16px; }
+  .cta-final p { color: var(--text2); font-size: 17px; margin-bottom: 32px; max-width: 540px; margin-left: auto; margin-right: auto; }
+  .cta-final-wrap { max-width: 1280px; margin: 0 auto; }
+
+  /* ───── FOOTER ───── */
+  footer { border-top: 1px solid var(--line); padding: 56px 24px 32px; color: var(--text3); font-size: 13px; }
+  .footer-inner { max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; }
+  .footer-col h5 { color: var(--text1); font-size: 12px; font-weight: 600; margin-bottom: 14px; text-transform: uppercase; letter-spacing: 0.08em; }
+  .footer-col a { display: block; padding: 5px 0; color: var(--text3); transition: color 200ms; }
+  .footer-col a:hover { color: var(--text1); }
+  .footer-bottom { max-width: 1280px; margin: 48px auto 0; padding-top: 24px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; align-items: center; }
+
+  /* ───── LEVEL BAR (между файлами) ───── */
+  .level-nav { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: rgba(7,7,7,0.85); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,0.1); border-radius: 100px; padding: 6px; display: flex; gap: 4px; z-index: 99; box-shadow: 0 12px 40px rgba(0,0,0,0.5); }
+  .level-nav a { padding: 8px 14px; border-radius: 100px; font-size: 12px; font-weight: 600; color: rgba(255,255,255,0.6); transition: all 180ms; }
+  .level-nav a.active { background: var(--accent); color: var(--bg2); }
+  .level-nav a:hover:not(.active) { color: #fff; }
+
+  /* ───── REVEAL ───── */
+  .sr { opacity: 0; transform: translateY(20px); transition: opacity 700ms,transform 700ms; }
+  .sr.visible { opacity: 1; transform: none; }
+
+  /* ───── RESPONSIVE ───── */
+  @media (max-width: 980px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+    .nav { display: none; }
+    .bento { grid-template-columns: repeat(2,1fr); grid-auto-rows: auto; }
+    .bento-cell { grid-column: span 1 !important; grid-row: span 1 !important; }
+    .bento-1 { grid-column: span 2 !important; }
+    .steps { grid-template-columns: 1fr; }
+    .pricing { grid-template-columns: 1fr; }
+    .footer-inner { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 480px) {
+    section { padding: 64px 16px; }
+    .hero { padding: 56px 16px 64px; }
+    .hero-metrics { padding: 6px 8px; }
+    .metric { padding: 8px 14px; }
+    .footer-inner { grid-template-columns: 1fr; gap: 32px; }
+    .level-nav { bottom: 12px; padding: 4px; }
+    .level-nav a { padding: 7px 10px; font-size: 11px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <a href="index.html" class="logo"><span class="logo-mark">P</span><span data-i18n="brand">PINTORA</span></a>
+    <nav class="nav">
+      <a href="#how" data-i18n="nav.how">Как работает</a>
+      <a href="#features" data-i18n="nav.features">Возможности</a>
+      <a href="#pricing" data-i18n="nav.pricing">Тарифы</a>
+      <a href="#faq" data-i18n="nav.faq">FAQ</a>
+    </nav>
+    <div class="actions">
+      <select class="selector" id="langSwitch" aria-label="Language">
+        <option value="ru">RU</option>
+        <option value="en">EN</option>
+        <option value="es">ES</option>
+      </select>
+      <button class="icon-btn" id="themeToggle" aria-label="Theme">
+        <svg id="themeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      </button>
+      <a href="#cta" class="btn btn-primary" data-i18n="nav.cta">Начать</a>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+  <div class="hero-grid">
+    <div>
+      <span class="pill"><span class="pill-dot"></span><span data-i18n="hero.pill">35M+ торговых точек по всему миру</span></span>
+      <h1 data-i18n-html="hero.title">Платежи через бот. <span class="grad">За 2 минуты.</span></h1>
+      <p class="hero-sub" data-i18n="hero.sub">Принимай оплату клиентов в Telegram без терминалов, интеграций и кода. Запускается за один диалог с ботом.</p>
+      <div class="hero-cta">
+        <a href="#cta" class="btn btn-primary" data-i18n="hero.cta1">Запустить бота →</a>
+        <a href="#how" class="btn btn-ghost" data-i18n="hero.cta2">Как это работает</a>
+      </div>
+      <div class="hero-metrics">
+        <div class="metric"><div class="metric-num">35M+</div><div class="metric-label" data-i18n="hero.m1">торговых точек</div></div>
+        <div class="metric"><div class="metric-num">2 мин</div><div class="metric-label" data-i18n="hero.m2">до первой оплаты</div></div>
+        <div class="metric"><div class="metric-num">0.4%</div><div class="metric-label" data-i18n="hero.m3">комиссия</div></div>
+        <div class="metric"><div class="metric-num">99.99%</div><div class="metric-label" data-i18n="hero.m4">uptime</div></div>
+      </div>
+    </div>
+    <div class="mockup-wrap">
+      <div class="phone">
+        <div class="phone-bar">
+          <div class="phone-avatar">P</div>
+          <div>
+            <div class="phone-name">@pintora_bot</div>
+            <div class="phone-status" data-i18n="bot.online">онлайн</div>
+          </div>
+        </div>
+        <div class="chat">
+          <div class="bubble bot" data-i18n="bot.m1">Привет! Сколько принять оплату?</div>
+          <div class="bubble me" data-i18n="bot.m2">1500 ₽</div>
+          <div class="bubble bot" data-i18n="bot.m3">Создал ссылку на оплату 👇</div>
+          <div class="pay-card">
+            <div class="pay-card-row">
+              <div class="pay-card-merchant" data-i18n="bot.merchant">Кофейня «Лето»</div>
+              <div class="pay-card-amount">1 500 ₽</div>
+            </div>
+            <div class="pay-card-status" data-i18n="bot.paid">Оплачено · 3 сек назад</div>
+          </div>
+          <div class="bubble bot" data-i18n="bot.m4">✅ Деньги у тебя на счету. Следующий клиент?</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOGOS MARQUEE -->
+<div class="logos-wrap">
+  <div class="logos-label" data-i18n="logos.label">Доступна в 35M+ торговых точек</div>
+  <div class="marquee">
+    <div class="marquee-track">
+      <div class="logo-item">VISA</div>
+      <div class="logo-item">Mastercard</div>
+      <div class="logo-item">МИР</div>
+      <div class="logo-item">UnionPay</div>
+      <div class="logo-item">Apple Pay</div>
+      <div class="logo-item">Google Pay</div>
+      <div class="logo-item">SBP</div>
+      <div class="logo-item">SEPA</div>
+      <div class="logo-item">PIX</div>
+      <div class="logo-item">USDC</div>
+      <div class="logo-item">USDT</div>
+      <div class="logo-item">Wise</div>
+    </div>
+    <div class="marquee-track" aria-hidden="true">
+      <div class="logo-item">VISA</div>
+      <div class="logo-item">Mastercard</div>
+      <div class="logo-item">МИР</div>
+      <div class="logo-item">UnionPay</div>
+      <div class="logo-item">Apple Pay</div>
+      <div class="logo-item">Google Pay</div>
+      <div class="logo-item">SBP</div>
+      <div class="logo-item">SEPA</div>
+      <div class="logo-item">PIX</div>
+      <div class="logo-item">USDC</div>
+      <div class="logo-item">USDT</div>
+      <div class="logo-item">Wise</div>
+    </div>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="container">
+    <div class="section-head sr">
+      <div class="eyebrow" data-i18n="how.eyebrow">Как работает</div>
+      <h2 data-i18n="how.title">Три шага до первой оплаты</h2>
+      <p class="section-sub" data-i18n="how.sub">Без интеграций. Без терминалов. Без программистов. Только Telegram и твой телефон.</p>
+    </div>
+    <div class="steps">
+      <div class="step sr">
+        <div class="step-num">1</div>
+        <h3 data-i18n="how.s1.t">Запустите бота</h3>
+        <p data-i18n="how.s1.p">Откройте @pintora_bot в Telegram и нажмите Start. KYC за 90 секунд по фото паспорта.</p>
+      </div>
+      <div class="step sr">
+        <div class="step-num">2</div>
+        <h3 data-i18n="how.s2.t">Назовите сумму</h3>
+        <p data-i18n="how.s2.p">«1500 рублей за капучино» — бот создаёт платёжную ссылку. Клиент платит картой, СБП, Apple Pay или USDC.</p>
+      </div>
+      <div class="step sr">
+        <div class="step-num">3</div>
+        <h3 data-i18n="how.s3.t">Получите деньги</h3>
+        <p data-i18n="how.s3.p">Зачисление в течение 1 рабочего дня на банковский счёт или мгновенно на крипто-кошелёк.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BENTO FEATURES -->
+<section id="features">
+  <div class="container">
+    <div class="section-head sr">
+      <div class="eyebrow" data-i18n="feat.eyebrow">Возможности</div>
+      <h2 data-i18n="feat.title">Всё в одном боте</h2>
+      <p class="section-sub" data-i18n="feat.sub">35M+ торговых точек по всему миру. Любая валюта. Любая страна. Любой клиент.</p>
+    </div>
+    <div class="bento sr">
+      <div class="bento-cell bento-1">
+        <div class="bento-icon">⚡</div>
+        <h4 data-i18n="feat.b1.t">Принимай платежи в 80+ странах</h4>
+        <p data-i18n="feat.b1.p">Карты, СБП, Apple/Google Pay, банковские переводы, USDC и USDT. Один бот — все способы оплаты, без отдельных контрактов и интеграций.</p>
+      </div>
+      <div class="bento-cell bento-2">
+        <div class="bento-icon">🔒</div>
+        <h4 data-i18n="feat.b2.t">PCI DSS Level 1</h4>
+        <p data-i18n="feat.b2.p">Шифрование банковских данных, отдельная инфраструктура.</p>
+      </div>
+      <div class="bento-cell bento-3">
+        <div class="bento-icon">🧠</div>
+        <h4 data-i18n="feat.b3.t">AI-фрод защита</h4>
+        <p data-i18n="feat.b3.p">94% атак ловятся за 3 мс. Ложные срабатывания возмещаем.</p>
+      </div>
+      <div class="bento-cell bento-4">
+        <div class="bento-icon">📊</div>
+        <h4 data-i18n="feat.b4.t">Аналитика</h4>
+        <p data-i18n="feat.b4.p">Когорты, воронки, причины отказов — всё в боте.</p>
+      </div>
+      <div class="bento-cell bento-5">
+        <div class="bento-icon">↻</div>
+        <h4 data-i18n="feat.b5.t">Подписки</h4>
+        <p data-i18n="feat.b5.p">Триалы, retry, dunning — встроено. Спасает 38% от churn.</p>
+      </div>
+      <div class="bento-cell bento-6">
+        <div class="bento-icon">🔗</div>
+        <h4 data-i18n="feat.b6.t">Webhooks &amp; API</h4>
+        <p data-i18n="feat.b6.p">REST API + signed events. Open-source SDK на GitHub.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="container">
+    <div class="section-head sr">
+      <div class="eyebrow" data-i18n="price.eyebrow">Тарифы</div>
+      <h2 data-i18n="price.title">Платите когда зарабатываете</h2>
+      <p class="section-sub" data-i18n="price.sub">Без абонентки. Без минимумов. Без скрытых платежей.</p>
+    </div>
+    <div class="pricing sr">
+      <div class="price-card">
+        <div class="price-name" data-i18n="price.p1.n">Starter</div>
+        <div class="price-amount">0 ₽<sub data-i18n="price.month">/мес</sub></div>
+        <div class="price-desc" data-i18n="price.p1.d">Для тех, кто только начинает.</div>
+        <ul class="price-features">
+          <li data-i18n="price.p1.f1">0.9% + 30 ₽ за транзакцию</li>
+          <li data-i18n="price.p1.f2">Все способы оплаты</li>
+          <li data-i18n="price.p1.f3">Тестовый режим бессрочно</li>
+          <li data-i18n="price.p1.f4">До 500K ₽ оборота в месяц</li>
+        </ul>
+        <a href="#cta" class="btn btn-ghost" data-i18n="price.cta1">Начать бесплатно</a>
+      </div>
+      <div class="price-card featured">
+        <div class="featured-tag" data-i18n="price.popular">Популярный</div>
+        <div class="price-name" data-i18n="price.p2.n">Growth</div>
+        <div class="price-amount">0 ₽<sub data-i18n="price.month">/мес</sub></div>
+        <div class="price-desc" data-i18n="price.p2.d">Для активных команд.</div>
+        <ul class="price-features">
+          <li data-i18n="price.p2.f1">0.4% за транзакцию</li>
+          <li data-i18n="price.p2.f2">Кастомные правила маршрутизации</li>
+          <li data-i18n="price.p2.f3">Расширенная аналитика</li>
+          <li data-i18n="price.p2.f4">Поддержка за 1 час</li>
+          <li data-i18n="price.p2.f5">Скидки от 5M ₽ оборота</li>
+        </ul>
+        <a href="#cta" class="btn btn-primary" data-i18n="price.cta2">Связаться с нами</a>
+      </div>
+      <div class="price-card">
+        <div class="price-name" data-i18n="price.p3.n">Enterprise</div>
+        <div class="price-amount" data-i18n="price.custom">Custom</div>
+        <div class="price-desc" data-i18n="price.p3.d">Для платформ и маркетплейсов.</div>
+        <ul class="price-features">
+          <li data-i18n="price.p3.f1">Interchange++ pricing</li>
+          <li data-i18n="price.p3.f2">Выделенная инфраструктура</li>
+          <li data-i18n="price.p3.f3">SLA + uptime credits</li>
+          <li data-i18n="price.p3.f4">24/7 поддержка</li>
+          <li data-i18n="price.p3.f5">White-label опции</li>
+        </ul>
+        <a href="#cta" class="btn btn-ghost" data-i18n="price.cta3">Обсудить</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="container">
+    <div class="section-head sr">
+      <div class="eyebrow" data-i18n="faq.eyebrow">FAQ</div>
+      <h2 data-i18n="faq.title">Вопросы и ответы</h2>
+    </div>
+    <div class="faq sr">
+      <details><summary data-i18n="faq.q1">Сколько занимает запуск?</summary><p data-i18n="faq.a1">Медиана — 11 минут от старта бота до первой оплаты. KYC проходит параллельно с настройкой.</p></details>
+      <details><summary data-i18n="faq.q2">Какие способы оплаты поддерживаются?</summary><p data-i18n="faq.a2">Карты (Visa, Mastercard, МИР, UnionPay), кошельки (Apple/Google Pay, PayPal), банковские переводы (СБП, SEPA, PIX), стейблкоины (USDC, USDT) на Ethereum, Solana, Tron.</p></details>
+      <details><summary data-i18n="faq.q3">Есть ли договор и минимум оборота?</summary><p data-i18n="faq.a3">Нет ни того, ни другого. Starter бесплатный пока ваш оборот меньше 500 000 ₽ в месяц. Growth — 0.4% за транзакцию, без минимумов.</p></details>
+      <details><summary data-i18n="faq.q4">Как работает защита от фрода?</summary><p data-i18n="faq.a4">Каждая транзакция проходит через ML-модель, обученную на $40B исторического трафика. Вы выбираете уровень риска (low/medium/high), система автоматически настраивает пороги. Ложные срабатывания возмещаем за 7 дней.</p></details>
+      <details><summary data-i18n="faq.q5">Что будет если PINTORA упадёт?</summary><p data-i18n="faq.a5">Multi-region active-active. Последний незапланированный outage — 47 секунд в ноябре 2025. Status page на status.pintora.ai с публичным RCA по каждому инциденту.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<div class="cta-final-wrap">
+<div id="cta" class="cta-final sr">
+  <h2 data-i18n="cta.title">Готовы запустить?</h2>
+  <p data-i18n="cta.sub">Откройте @pintora_bot, нажмите Start, примите первый платёж до конца обеда.</p>
+  <a href="https://t.me/pintora_bot" class="btn btn-primary" style="padding: 14px 28px; font-size: 15px;" data-i18n="cta.btn">Запустить бота →</a>
+</div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-col">
+      <a href="index.html" class="logo" style="margin-bottom: 14px;"><span class="logo-mark">P</span>PINTORA</a>
+      <p style="max-width: 280px; line-height: 1.6; margin-top: 12px;" data-i18n="foot.tagline">Современная инфраструктура платежей через Telegram. От бота до банковского счёта.</p>
+    </div>
+    <div class="footer-col">
+      <h5 data-i18n="foot.product">Продукт</h5>
+      <a href="#how" data-i18n="nav.how">Как работает</a>
+      <a href="#features" data-i18n="nav.features">Возможности</a>
+      <a href="#pricing" data-i18n="nav.pricing">Тарифы</a>
+      <a href="#" data-i18n="foot.changelog">Changelog</a>
+    </div>
+    <div class="footer-col">
+      <h5 data-i18n="foot.resources">Ресурсы</h5>
+      <a href="#" data-i18n="foot.docs">Документация</a>
+      <a href="#" data-i18n="foot.api">API</a>
+      <a href="#" data-i18n="foot.status">Status</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <div class="footer-col">
+      <h5 data-i18n="foot.company">Компания</h5>
+      <a href="#" data-i18n="foot.about">О нас</a>
+      <a href="#" data-i18n="foot.careers">Вакансии</a>
+      <a href="#" data-i18n="foot.contact">Контакты</a>
+      <a href="#" data-i18n="foot.privacy">Privacy</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2026 PINTORA · pintora.ai</div>
+    <div style="display: flex; gap: 24px;">
+      <a href="#" data-i18n="foot.terms">Terms</a>
+      <a href="#" data-i18n="foot.privacy">Privacy</a>
+      <a href="#" data-i18n="foot.cookies">Cookies</a>
+    </div>
+  </div>
+</footer>
+
+<!-- LEVEL NAV -->
+<nav class="level-nav">
+  <a href="level1.html">L1</a>
+  <a href="level2.html">L2</a>
+  <a href="level3.html" class="active">L3</a>
+  <a href="tasks.html">Tasks</a>
+</nav>
+
+<script>
+  // i18n
+  const I18N = {
+    ru: {
+      "brand":"PINTORA","nav.how":"Как работает","nav.features":"Возможности","nav.pricing":"Тарифы","nav.faq":"FAQ","nav.cta":"Начать",
+      "hero.pill":"35M+ торговых точек по всему миру",
+      "hero.title":"Платежи через бот. <span class='grad'>За 2 минуты.</span>",
+      "hero.sub":"Принимай оплату клиентов в Telegram без терминалов, интеграций и кода. Запускается за один диалог с ботом.",
+      "hero.cta1":"Запустить бота →","hero.cta2":"Как это работает",
+      "hero.m1":"торговых точек","hero.m2":"до первой оплаты","hero.m3":"комиссия","hero.m4":"uptime",
+      "bot.online":"онлайн","bot.m1":"Привет! Сколько принять оплату?","bot.m2":"1500 ₽","bot.m3":"Создал ссылку на оплату 👇",
+      "bot.merchant":"Кофейня «Лето»","bot.paid":"Оплачено · 3 сек назад","bot.m4":"✅ Деньги у тебя на счету. Следующий клиент?",
+      "logos.label":"Доступна в 35M+ торговых точек",
+      "how.eyebrow":"Как работает","how.title":"Три шага до первой оплаты","how.sub":"Без интеграций. Без терминалов. Без программистов. Только Telegram и твой телефон.",
+      "how.s1.t":"Запустите бота","how.s1.p":"Откройте @pintora_bot в Telegram и нажмите Start. KYC за 90 секунд по фото паспорта.",
+      "how.s2.t":"Назовите сумму","how.s2.p":"«1500 рублей за капучино» — бот создаёт платёжную ссылку. Клиент платит картой, СБП, Apple Pay или USDC.",
+      "how.s3.t":"Получите деньги","how.s3.p":"Зачисление в течение 1 рабочего дня на банковский счёт или мгновенно на крипто-кошелёк.",
+      "feat.eyebrow":"Возможности","feat.title":"Всё в одном боте","feat.sub":"35M+ торговых точек по всему миру. Любая валюта. Любая страна. Любой клиент.",
+      "feat.b1.t":"Принимай платежи в 80+ странах","feat.b1.p":"Карты, СБП, Apple/Google Pay, банковские переводы, USDC и USDT. Один бот — все способы оплаты, без отдельных контрактов и интеграций.",
+      "feat.b2.t":"PCI DSS Level 1","feat.b2.p":"Шифрование банковских данных, отдельная инфраструктура.",
+      "feat.b3.t":"AI-фрод защита","feat.b3.p":"94% атак ловятся за 3 мс. Ложные срабатывания возмещаем.",
+      "feat.b4.t":"Аналитика","feat.b4.p":"Когорты, воронки, причины отказов — всё в боте.",
+      "feat.b5.t":"Подписки","feat.b5.p":"Триалы, retry, dunning — встроено. Спасает 38% от churn.",
+      "feat.b6.t":"Webhooks & API","feat.b6.p":"REST API + signed events. Open-source SDK на GitHub.",
+      "price.eyebrow":"Тарифы","price.title":"Платите когда зарабатываете","price.sub":"Без абонентки. Без минимумов. Без скрытых платежей.","price.month":"/мес","price.popular":"Популярный","price.custom":"Custom",
+      "price.p1.n":"Starter","price.p1.d":"Для тех, кто только начинает.","price.p1.f1":"0.9% + 30 ₽ за транзакцию","price.p1.f2":"Все способы оплаты","price.p1.f3":"Тестовый режим бессрочно","price.p1.f4":"До 500K ₽ оборота в месяц",
+      "price.p2.n":"Growth","price.p2.d":"Для активных команд.","price.p2.f1":"0.4% за транзакцию","price.p2.f2":"Кастомные правила маршрутизации","price.p2.f3":"Расширенная аналитика","price.p2.f4":"Поддержка за 1 час","price.p2.f5":"Скидки от 5M ₽ оборота",
+      "price.p3.n":"Enterprise","price.p3.d":"Для платформ и маркетплейсов.","price.p3.f1":"Interchange++ pricing","price.p3.f2":"Выделенная инфраструктура","price.p3.f3":"SLA + uptime credits","price.p3.f4":"24/7 поддержка","price.p3.f5":"White-label опции",
+      "price.cta1":"Начать бесплатно","price.cta2":"Связаться с нами","price.cta3":"Обсудить",
+      "faq.eyebrow":"FAQ","faq.title":"Вопросы и ответы",
+      "faq.q1":"Сколько занимает запуск?","faq.a1":"Медиана — 11 минут от старта бота до первой оплаты. KYC проходит параллельно с настройкой.",
+      "faq.q2":"Какие способы оплаты поддерживаются?","faq.a2":"Карты (Visa, Mastercard, МИР, UnionPay), кошельки (Apple/Google Pay, PayPal), банковские переводы (СБП, SEPA, PIX), стейблкоины (USDC, USDT) на Ethereum, Solana, Tron.",
+      "faq.q3":"Есть ли договор и минимум оборота?","faq.a3":"Нет ни того, ни другого. Starter бесплатный пока ваш оборот меньше 500 000 ₽ в месяц. Growth — 0.4% за транзакцию, без минимумов.",
+      "faq.q4":"Как работает защита от фрода?","faq.a4":"Каждая транзакция проходит через ML-модель, обученную на $40B исторического трафика. Вы выбираете уровень риска, система автоматически настраивает пороги. Ложные срабатывания возмещаем за 7 дней.",
+      "faq.q5":"Что будет если PINTORA упадёт?","faq.a5":"Multi-region active-active. Последний незапланированный outage — 47 секунд в ноябре 2025. Status page на status.pintora.ai с публичным RCA по каждому инциденту.",
+      "cta.title":"Готовы запустить?","cta.sub":"Откройте @pintora_bot, нажмите Start, примите первый платёж до конца обеда.","cta.btn":"Запустить бота →",
+      "foot.tagline":"Современная инфраструктура платежей через Telegram. От бота до банковского счёта.",
+      "foot.product":"Продукт","foot.changelog":"Changelog","foot.resources":"Ресурсы","foot.docs":"Документация","foot.api":"API","foot.status":"Status","foot.company":"Компания","foot.about":"О нас","foot.careers":"Вакансии","foot.contact":"Контакты","foot.privacy":"Privacy","foot.terms":"Terms","foot.cookies":"Cookies",
+    },
+    en: {
+      "brand":"PINTORA","nav.how":"How it works","nav.features":"Features","nav.pricing":"Pricing","nav.faq":"FAQ","nav.cta":"Get started",
+      "hero.pill":"35M+ merchant points worldwide",
+      "hero.title":"Payments through a bot. <span class='grad'>In 2 minutes.</span>",
+      "hero.sub":"Accept customer payments in Telegram without terminals, integrations or code. Launches in a single chat with the bot.",
+      "hero.cta1":"Launch the bot →","hero.cta2":"See how it works",
+      "hero.m1":"merchant points","hero.m2":"to first payment","hero.m3":"fee","hero.m4":"uptime",
+      "bot.online":"online","bot.m1":"Hi! How much should I charge?","bot.m2":"$15","bot.m3":"Created the payment link 👇",
+      "bot.merchant":"Summer Coffee","bot.paid":"Paid · 3 sec ago","bot.m4":"✅ Money is in your account. Next customer?",
+      "logos.label":"Available at 35M+ merchant points",
+      "how.eyebrow":"How it works","how.title":"Three steps to your first payment","how.sub":"No integrations. No terminals. No developers. Just Telegram and your phone.",
+      "how.s1.t":"Launch the bot","how.s1.p":"Open @pintora_bot in Telegram and tap Start. KYC takes 90 seconds with a passport photo.",
+      "how.s2.t":"Name your amount","how.s2.p":"\"$15 for a cappuccino\" — the bot creates a payment link. Customer pays by card, Apple Pay or USDC.",
+      "how.s3.t":"Get your money","how.s3.p":"Settled within 1 business day to your bank account, or instantly to your crypto wallet.",
+      "feat.eyebrow":"Features","feat.title":"Everything in one bot","feat.sub":"35M+ merchant points worldwide. Any currency. Any country. Any customer.",
+      "feat.b1.t":"Accept payments in 80+ countries","feat.b1.p":"Cards, instant transfers, Apple/Google Pay, bank wires, USDC and USDT. One bot — every payment method, no separate contracts or integrations.",
+      "feat.b2.t":"PCI DSS Level 1","feat.b2.p":"Bank-grade encryption on dedicated infrastructure.",
+      "feat.b3.t":"AI fraud defense","feat.b3.p":"94% of attacks caught in 3 ms. False positives reimbursed.",
+      "feat.b4.t":"Analytics","feat.b4.p":"Cohorts, funnels, decline reasons — all inside the bot.",
+      "feat.b5.t":"Subscriptions","feat.b5.p":"Trials, retries, dunning — built in. Saves 38% of churn.",
+      "feat.b6.t":"Webhooks & API","feat.b6.p":"REST API + signed events. Open-source SDKs on GitHub.",
+      "price.eyebrow":"Pricing","price.title":"Pay only when you get paid","price.sub":"No subscription. No minimums. No hidden fees.","price.month":"/mo","price.popular":"Popular","price.custom":"Custom",
+      "price.p1.n":"Starter","price.p1.d":"For teams just starting out.","price.p1.f1":"0.9% + $0.30 per transaction","price.p1.f2":"All payment methods","price.p1.f3":"Test mode forever","price.p1.f4":"Up to $5K monthly volume",
+      "price.p2.n":"Growth","price.p2.d":"For scaling teams.","price.p2.f1":"0.4% per transaction","price.p2.f2":"Custom routing rules","price.p2.f3":"Advanced analytics","price.p2.f4":"1-hour support response","price.p2.f5":"Volume discounts past $50K",
+      "price.p3.n":"Enterprise","price.p3.d":"For platforms and marketplaces.","price.p3.f1":"Interchange++ pricing","price.p3.f2":"Dedicated infrastructure","price.p3.f3":"SLA + uptime credits","price.p3.f4":"24/7 support","price.p3.f5":"White-label options",
+      "price.cta1":"Start free","price.cta2":"Talk to sales","price.cta3":"Contact us",
+      "faq.eyebrow":"FAQ","faq.title":"Questions, answered",
+      "faq.q1":"How long does it take to go live?","faq.a1":"Median is 11 minutes from bot start to first transaction. KYC runs in parallel with setup.",
+      "faq.q2":"What payment methods are supported?","faq.a2":"Cards (Visa, Mastercard, Amex, UnionPay), wallets (Apple/Google Pay, PayPal), bank transfers (SEPA, ACH, PIX), stablecoins (USDC, USDT) on Ethereum, Solana, Tron.",
+      "faq.q3":"Is there a contract or minimum volume?","faq.a3":"No on both. Starter is free as long as you stay under $5K monthly. Growth has no minimum — pay 0.4% per transaction.",
+      "faq.q4":"How does fraud protection work?","faq.a4":"Every transaction passes through an ML model trained on $40B of historical traffic. You pick the risk appetite, the system auto-tunes thresholds. False positives are reimbursed in 7 days.",
+      "faq.q5":"What if PINTORA goes down?","faq.a5":"Multi-region active-active. Last unscheduled outage was 47 seconds in November 2025. Status page at status.pintora.ai with public RCA on every incident.",
+      "cta.title":"Ready to launch?","cta.sub":"Open @pintora_bot, tap Start, take your first payment before lunch.","cta.btn":"Launch the bot →",
+      "foot.tagline":"Modern payments infrastructure through Telegram. From bot to bank.",
+      "foot.product":"Product","foot.changelog":"Changelog","foot.resources":"Resources","foot.docs":"Documentation","foot.api":"API","foot.status":"Status","foot.company":"Company","foot.about":"About","foot.careers":"Careers","foot.contact":"Contact","foot.privacy":"Privacy","foot.terms":"Terms","foot.cookies":"Cookies",
+    },
+    es: {
+      "brand":"PINTORA","nav.how":"Cómo funciona","nav.features":"Funciones","nav.pricing":"Precios","nav.faq":"FAQ","nav.cta":"Empezar",
+      "hero.pill":"35M+ puntos de venta en el mundo",
+      "hero.title":"Pagos por bot. <span class='grad'>En 2 minutos.</span>",
+      "hero.sub":"Acepta pagos de clientes en Telegram sin terminales, integraciones ni código. Se lanza en una sola conversación con el bot.",
+      "hero.cta1":"Lanzar el bot →","hero.cta2":"Ver cómo funciona",
+      "hero.m1":"puntos de venta","hero.m2":"hasta primer pago","hero.m3":"comisión","hero.m4":"uptime",
+      "bot.online":"en línea","bot.m1":"¡Hola! ¿Cuánto cobramos?","bot.m2":"15 €","bot.m3":"Creé el enlace de pago 👇",
+      "bot.merchant":"Café Verano","bot.paid":"Pagado · hace 3 seg","bot.m4":"✅ El dinero está en tu cuenta. ¿Próximo cliente?",
+      "logos.label":"Disponible en 35M+ puntos de venta",
+      "how.eyebrow":"Cómo funciona","how.title":"Tres pasos hasta el primer pago","how.sub":"Sin integraciones. Sin terminales. Sin programadores. Solo Telegram y tu teléfono.",
+      "how.s1.t":"Lanza el bot","how.s1.p":"Abre @pintora_bot en Telegram y pulsa Start. KYC en 90 segundos con foto del DNI.",
+      "how.s2.t":"Indica el importe","how.s2.p":"\"15 € por un café\" — el bot crea un enlace de pago. El cliente paga con tarjeta, Apple Pay o USDC.",
+      "how.s3.t":"Recibe el dinero","how.s3.p":"Liquidación en 1 día hábil a tu cuenta bancaria, o al instante en tu wallet de cripto.",
+      "feat.eyebrow":"Funciones","feat.title":"Todo en un bot","feat.sub":"35M+ puntos de venta en el mundo. Cualquier divisa. Cualquier país. Cualquier cliente.",
+      "feat.b1.t":"Acepta pagos en 80+ países","feat.b1.p":"Tarjetas, transferencias instantáneas, Apple/Google Pay, transferencias bancarias, USDC y USDT. Un bot, todos los métodos de pago.",
+      "feat.b2.t":"PCI DSS Nivel 1","feat.b2.p":"Cifrado bancario, infraestructura dedicada.",
+      "feat.b3.t":"Antifraude IA","feat.b3.p":"94% de ataques detectados en 3 ms. Falsos positivos reembolsados.",
+      "feat.b4.t":"Analítica","feat.b4.p":"Cohortes, embudos, motivos de rechazo — todo dentro del bot.",
+      "feat.b5.t":"Suscripciones","feat.b5.p":"Pruebas, reintentos, dunning — incluido. Recupera el 38% del churn.",
+      "feat.b6.t":"Webhooks y API","feat.b6.p":"REST API + eventos firmados. SDKs de código abierto en GitHub.",
+      "price.eyebrow":"Precios","price.title":"Paga solo cuando cobras","price.sub":"Sin suscripción. Sin mínimos. Sin tarifas ocultas.","price.month":"/mes","price.popular":"Popular","price.custom":"Custom",
+      "price.p1.n":"Starter","price.p1.d":"Para equipos que empiezan.","price.p1.f1":"0,9% + 0,30 € por transacción","price.p1.f2":"Todos los métodos de pago","price.p1.f3":"Modo prueba para siempre","price.p1.f4":"Hasta 5K € de volumen mensual",
+      "price.p2.n":"Growth","price.p2.d":"Para equipos en crecimiento.","price.p2.f1":"0,4% por transacción","price.p2.f2":"Reglas personalizadas de routing","price.p2.f3":"Analítica avanzada","price.p2.f4":"Soporte 1h","price.p2.f5":"Descuentos desde 50K €",
+      "price.p3.n":"Enterprise","price.p3.d":"Para plataformas y marketplaces.","price.p3.f1":"Interchange++ pricing","price.p3.f2":"Infraestructura dedicada","price.p3.f3":"SLA + créditos uptime","price.p3.f4":"Soporte 24/7","price.p3.f5":"White-label",
+      "price.cta1":"Empezar gratis","price.cta2":"Hablar con ventas","price.cta3":"Contactar",
+      "faq.eyebrow":"FAQ","faq.title":"Preguntas frecuentes",
+      "faq.q1":"¿Cuánto tarda el lanzamiento?","faq.a1":"La mediana son 11 minutos desde el inicio del bot hasta el primer pago. KYC corre en paralelo.",
+      "faq.q2":"¿Qué métodos de pago se admiten?","faq.a2":"Tarjetas (Visa, Mastercard, UnionPay), wallets (Apple/Google Pay, PayPal), transferencias (SEPA, PIX), stablecoins (USDC, USDT) en Ethereum, Solana, Tron.",
+      "faq.q3":"¿Hay contrato o volumen mínimo?","faq.a3":"No, ni uno ni otro. Starter es gratis mientras estés por debajo de 5K €/mes. Growth — 0,4% por transacción, sin mínimos.",
+      "faq.q4":"¿Cómo funciona la protección antifraude?","faq.a4":"Cada transacción pasa por un modelo ML entrenado con $40B de tráfico histórico. Eliges el nivel de riesgo, el sistema ajusta los umbrales. Falsos positivos reembolsados en 7 días.",
+      "faq.q5":"¿Y si PINTORA cae?","faq.a5":"Multi-región activo-activo. Último corte no programado: 47 segundos en noviembre 2025. Página de status en status.pintora.ai con RCA público.",
+      "cta.title":"¿Listo para lanzar?","cta.sub":"Abre @pintora_bot, pulsa Start, recibe tu primer pago antes del almuerzo.","cta.btn":"Lanzar el bot →",
+      "foot.tagline":"Infraestructura de pagos moderna a través de Telegram. Del bot al banco.",
+      "foot.product":"Producto","foot.changelog":"Changelog","foot.resources":"Recursos","foot.docs":"Documentación","foot.api":"API","foot.status":"Status","foot.company":"Empresa","foot.about":"Sobre nosotros","foot.careers":"Empleo","foot.contact":"Contacto","foot.privacy":"Privacidad","foot.terms":"Términos","foot.cookies":"Cookies",
+    }
+  };
+  function applyLang(lang){
+    const dict = I18N[lang] || I18N.ru;
+    document.querySelectorAll('[data-i18n]').forEach(el => { const k = el.getAttribute('data-i18n'); if(dict[k]) el.textContent = dict[k]; });
+    document.querySelectorAll('[data-i18n-html]').forEach(el => { const k = el.getAttribute('data-i18n-html'); if(dict[k]) el.innerHTML = dict[k]; });
+    document.documentElement.setAttribute('lang', lang);
+    localStorage.setItem('pintora-lang', lang);
+  }
+  const storedLang = localStorage.getItem('pintora-lang') || 'ru';
+  document.getElementById('langSwitch').value = storedLang;
+  applyLang(storedLang);
+  document.getElementById('langSwitch').addEventListener('change', e => applyLang(e.target.value));
+
+  // theme
+  const root = document.documentElement;
+  const stored = localStorage.getItem('pintora-theme') || 'dark';
+  root.setAttribute('data-theme', stored);
+  document.getElementById('themeToggle').addEventListener('click', () => {
+    const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    localStorage.setItem('pintora-theme', next);
+  });
+
+  // scroll reveal
+  const obs = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add('visible')), { threshold: 0.08 });
+  document.querySelectorAll('.sr').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>

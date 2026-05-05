@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PINTORA — Анализ и план</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Onest:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  *,*::before,*::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root { --bg:#0A0A0F; --bg2:#111118; --bg3:#1A1A22; --t1:#F5F5F7; --t2:#C4C4D0; --t3:#86868B; --t4:#5A5A60; --accent:#7fceff; --line:rgba(255,255,255,0.08); --red:#FF6B6B; --yellow:#FFA01E; --blue:#5B8DEF; --green:#00C883; }
+  body { background: var(--bg); color: var(--t1); font: 15px/1.6 'Montserrat',system-ui,sans-serif; min-height: 100vh; }
+  a { color: inherit; text-decoration: none; }
+  .topbar { border-bottom: 1px solid var(--line); padding: 14px 24px; display: flex; gap: 16px; align-items: center; max-width: 1280px; margin: 0 auto; flex-wrap: wrap; }
+  .logo { font-family: 'Onest',sans-serif; font-weight: 700; font-size: 20px; }
+  .topbar a { color: var(--t3); font-size: 13px; }
+  .topbar a:hover, .topbar a.active { color: var(--accent); }
+  .sep { color: var(--t4); }
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 48px 24px 96px; }
+  h1 { font-family: 'Onest',sans-serif; font-size: 40px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 12px; }
+  .lead { color: var(--t2); font-size: 17px; margin-bottom: 40px; max-width: 720px; }
+  h2 { font-family: 'Onest',sans-serif; font-size: 24px; font-weight: 700; margin: 48px 0 20px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+  h3 { font-size: 17px; font-weight: 600; margin-bottom: 10px; color: var(--t1); }
+  p, li { color: var(--t2); }
+  ul { padding-left: 22px; margin-bottom: 12px; }
+  li { padding: 4px 0; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(280px,1fr)); gap: 14px; }
+  .task { background: var(--bg2); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px 18px 24px; position: relative; }
+  .task::before { content: ''; position: absolute; left: 0; top: 12px; bottom: 12px; width: 4px; border-radius: 4px; }
+  .task.red::before { background: var(--red); }
+  .task.yellow::before { background: var(--yellow); }
+  .task.blue::before { background: var(--blue); }
+  .task.green::before { background: var(--green); }
+  .task .tag { font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 8px; display: inline-block; padding: 2px 8px; border-radius: 100px; }
+  .task.red .tag { color: var(--red); background: color-mix(in srgb,var(--red) 12%,transparent); }
+  .task.yellow .tag { color: var(--yellow); background: color-mix(in srgb,var(--yellow) 12%,transparent); }
+  .task.blue .tag { color: var(--blue); background: color-mix(in srgb,var(--blue) 12%,transparent); }
+  .task.green .tag { color: var(--green); background: color-mix(in srgb,var(--green) 12%,transparent); }
+  .task h4 { font-size: 15px; font-weight: 600; margin-bottom: 6px; }
+  .task p { font-size: 13px; color: var(--t3); }
+  table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 14px; }
+  th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+  th { color: var(--t3); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; }
+  td { color: var(--t2); }
+  .ref { color: var(--accent); }
+  code { background: var(--bg2); padding: 2px 6px; border-radius: 4px; font-size: 13px; color: var(--accent); border: 1px solid var(--line); }
+  .checklist li { list-style: none; padding-left: 26px; position: relative; }
+  .checklist li::before { content: '✓'; color: var(--green); position: absolute; left: 0; font-weight: 700; }
+  .checklist .x::before { content: '○'; color: var(--t4); }
+  .level-nav { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: rgba(10,10,15,0.85); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid var(--line); border-radius: 100px; padding: 6px; display: flex; gap: 4px; z-index: 99; box-shadow: 0 12px 40px rgba(0,0,0,0.5); }
+  .level-nav a { padding: 8px 14px; border-radius: 100px; font-size: 12px; font-weight: 600; color: var(--t3); transition: all 180ms; }
+  .level-nav a.active { background: var(--accent); color: var(--bg); }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <a href="index.html" class="logo">⬡ PINTORA</a>
+  <span class="sep">|</span>
+  <a href="https://pintora.ai" target="_blank">pintora.ai ↗</a>
+  <span class="sep">|</span>
+  <a href="level1.html">L1</a>
+  <a href="level2.html">L2</a>
+  <a href="level3.html">L3</a>
+  <a href="tasks.html" class="active">Tasks</a>
+</div>
+
+<div class="wrap">
+  <h1 data-i18n="tasks.title">PINTORA — анализ и план</h1>
+  <p class="lead" data-i18n="tasks.sub">Что сделано, что критично, что в очереди. Правила конверсии и mobile-deploy. Снимок Figma → код.</p>
+
+  <h2>Топ-5 трендов 2026, применённых в дизайне</h2>
+  <table>
+    <thead><tr><th>#</th><th>Тренд</th><th>Эталоны</th><th>Где в PINTORA</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Glassmorphism + Dark base</td><td>Linear, Arc, Raycast, Stripe</td><td>L3 (карточки, hero pill, metric strip) — <code>backdrop-filter: blur(70)</code> по Figma переменной</td></tr>
+      <tr><td>2</td><td>Gradient mesh / Aurora</td><td>OpenAI, Mintlify, Anthropic</td><td>L3 hero — 3 анимированных blob'а из <code>#7fceff</code> и <code>#4FA8E8</code></td></tr>
+      <tr><td>3</td><td>Live UI mockup в hero</td><td>Stripe, Cron, Loom</td><td>L3 — мокап Telegram-бота с типизированной перепиской «бот → клиент → платёжная карточка»</td></tr>
+      <tr><td>4</td><td>Conversational hero</td><td>Drift, Intercom, Tidio</td><td>L2 + L3 — chat bubbles в стилистике Telegram, hero выстраивает сценарий</td></tr>
+      <tr><td>5</td><td>Bento grid</td><td>Apple, Linear, Vercel</td><td>L3 features — асимметричная сетка 6 колонок (1 большая 4×2 + 5 малых 2×1)</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Палитра и типографика — взято из Figma напрямую</h2>
+  <table>
+    <thead><tr><th>Token</th><th>Значение</th><th>Где использовано</th></tr></thead>
+    <tbody>
+      <tr><td><code>Black</code></td><td><code>#101624</code></td><td>L3 dark <code>--bg2</code></td></tr>
+      <tr><td><code>Darkness</code></td><td><code>#070707</code></td><td>L3 dark <code>--bg</code>, level-nav background</td></tr>
+      <tr><td><code>Color Light Blue</code></td><td><code>#7fceff</code></td><td>L2/L3 <code>--accent</code> (CTA, акценты, blob)</td></tr>
+      <tr><td><code>Gray text</code></td><td><code>#908C93</code></td><td>Соответствует <code>--text3</code> в L3</td></tr>
+      <tr><td><code>Glass blur</code></td><td><code>radius: 70</code></td><td>L3 mockup phone, hero metric strip</td></tr>
+      <tr><td><code>H2</code></td><td>Montserrat SemiBold 40/48</td><td>L1/L3 заголовки секций</td></tr>
+      <tr><td><code>Subtitle Medium</code></td><td>Onest Medium 18</td><td>L3 logo wordmark</td></tr>
+      <tr><td><code>Body Medium</code></td><td>Montserrat Regular 15/24</td><td>Базовый body везде</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Что сделано (snapshot)</h2>
+  <div class="grid">
+    <div class="task green"><span class="tag">DONE</span><h4>L3 — Award/Glass</h4><p>Glass-морфизм, gradient blobs, bento grid, bot mockup, theme + i18n toggle. ~1100 строк.</p></div>
+    <div class="task green"><span class="tag">DONE</span><h4>L1 — Premium/Clean</h4><p>Минималистичный B2B вариант. Inter, чёткая сетка, без эффектов.</p></div>
+    <div class="task green"><span class="tag">DONE</span><h4>L2 — Cinematic</h4><p>Canvas particles + неоновые тени, Onest typography, dark-first.</p></div>
+    <div class="task green"><span class="tag">DONE</span><h4>i18n RU/EN/ES</h4><p>Все 3 языка через <code>i18n.js</code> + <code>data-i18n</code>. Сохраняется в localStorage.</p></div>
+    <div class="task green"><span class="tag">DONE</span><h4>Theme toggle (light/dark)</h4><p>Везде, через <code>data-theme</code> и CSS custom properties. Сохраняется в localStorage.</p></div>
+    <div class="task green"><span class="tag">DONE</span><h4>Index — селектор уровней</h4><p>Точка входа: 4 карточки на выбор. Видна сразу при открытии pintora.ai/.</p></div>
+  </div>
+
+  <h2>Что критично (red — до отдачи клиенту)</h2>
+  <div class="grid">
+    <div class="task red"><span class="tag">КРИТИЧНО</span><h4>Заменить копирайтинг на реальный</h4><p>Сейчас всё, что в текстах — моя интерпретация. Реальные цифры (35M+ точек по Figma — это claim или есть подтверждение?), реальные тестимониалы, реальные клиенты.</p></div>
+    <div class="task red"><span class="tag">КРИТИЧНО</span><h4>Доменирование pintora.ai</h4><p>Сейчас деплой на <code>*.vercel.app</code> и <code>github.io</code>. Чтобы стать <code>pintora.ai</code> — купить домен (Namecheap/Porkbun), указать DNS на Vercel, добавить домен в Vercel project settings.</p></div>
+    <div class="task red"><span class="tag">КРИТИЧНО</span><h4>Логотип PINTORA</h4><p>Сейчас wordmark «P» в gradient-квадрате. Нужен реальный логотип из Figma (или брандбук) — экспорт SVG.</p></div>
+    <div class="task red"><span class="tag">КРИТИЧНО</span><h4>Скриншоты бота — реальные</h4><p>Mockup Telegram-бота сейчас собран в HTML/CSS. Можно заменить на screenshots из реального бота для аутентичности.</p></div>
+  </div>
+
+  <h2>Что в очереди (yellow — итерация)</h2>
+  <div class="grid">
+    <div class="task yellow"><span class="tag">QUEUE</span><h4>Видео в hero (L3)</h4><p>Маленькое лупящееся видео реального процесса оплаты вместо статичного мокапа.</p></div>
+    <div class="task yellow"><span class="tag">QUEUE</span><h4>Open Graph + favicons</h4><p>OG-теги для красивого превью при репосте, фавиконы 16/32/180/512.</p></div>
+    <div class="task yellow"><span class="tag">QUEUE</span><h4>Аналитика (Plausible/PostHog)</h4><p>Метрики конверсии с разбивкой по варианту (L1/L2/L3) — увидим реально какой вариант работает.</p></div>
+    <div class="task yellow"><span class="tag">QUEUE</span><h4>A/B-тестирование</h4><p>Vercel-edge-функция направляет 33% трафика на каждый вариант, замеряет конверсию.</p></div>
+    <div class="task yellow"><span class="tag">QUEUE</span><h4>Cookie banner</h4><p>GDPR-compliant для ES-аудитории.</p></div>
+    <div class="task yellow"><span class="tag">QUEUE</span><h4>Sitemap.xml + robots.txt</h4><p>Под SEO с указанием 3 языковых версий (hreflang).</p></div>
+  </div>
+
+  <h2>В работе (blue)</h2>
+  <div class="grid">
+    <div class="task blue"><span class="tag">IN PROGRESS</span><h4>Mobile-deploy-check 375×812</h4><p>Все 4 файла адаптированы до 480px breakpoint. Нужен живой тест на iPhone — ты сейчас сделай.</p></div>
+    <div class="task blue"><span class="tag">IN PROGRESS</span><h4>Conversion audit</h4><p>15-пунктный чек-лист (см. ниже). Применил по дизайну, надо подтвердить с реальным трафиком.</p></div>
+  </div>
+
+  <h2>Conversion checklist (по скиллу <code>conversion-audit</code>)</h2>
+  <ul class="checklist">
+    <li>CTA выше первого фолда (Hero — primary + secondary)</li>
+    <li>Метрика-стрип в Hero (4 числа: 35M+, 2 мин, 0.4%, 99.99%)</li>
+    <li>Логос-cloud сразу после Hero — social proof через 12 платёжных систем (VISA, MC, СБП, Apple Pay…)</li>
+    <li>3 шага «как работает» — снижают friction</li>
+    <li>FAQ закрывает возражения перед финальной CTA</li>
+    <li>Sticky-CTA в навбаре + final CTA section</li>
+    <li>Telegram-deeplink в CTA (<code>https://t.me/pintora_bot</code>) — клик сразу в Telegram</li>
+    <li>Pricing с явным «featured» (Growth) и «Custom» для Enterprise</li>
+    <li class="x">Тестимониалы реальных клиентов (заглушек нет, добавить когда дашь)</li>
+    <li class="x">Видео-демо в hero (заменит мокап)</li>
+    <li class="x">Trust signals: PCI-бейдж, GDPR, ISO в одной строке (есть только в копирайте)</li>
+  </ul>
+
+  <h2>Mobile checklist (по скиллу <code>mobile-deploy-check</code>)</h2>
+  <ul class="checklist">
+    <li>Viewport meta + viewport-fit=cover</li>
+    <li>Breakpoints 980px (планшет) и 480px (iPhone 375×812)</li>
+    <li>Hero на мобильном — single column, метрики оборачиваются</li>
+    <li>Bento в L3 → 2 колонки на 980, 1 на 480</li>
+    <li>Pricing → стек на мобайле</li>
+    <li class="x">Реальный тест на iPhone: <code>document.body.scrollWidth === window.innerWidth</code> — горизонтальный скролл отсутствует. <b>Не проверено</b>, нужен реальный девайс.</li>
+  </ul>
+
+  <h2>Структура deploy</h2>
+  <pre style="background: var(--bg2); border: 1px solid var(--line); border-radius: 8px; padding: 16px; font-family: ui-monospace,Menlo,monospace; font-size: 13px; color: var(--t2); overflow-x: auto;">
+pintora-ai/
+├── index.html      ← селектор 4 уровней
+├── level1.html     ← Premium/Clean (light)
+├── level2.html     ← Cinematic/Particles (dark)
+├── level3.html     ← Award/Glass (the headline) ← главная
+├── tasks.html      ← эта страница
+└── i18n.js         ← общие переводы RU/EN/ES для L1/L2/Tasks (L3 inline)
+
+→ git push origin main
+→ GitHub Pages: mikhail-spec.github.io/pintora-ai/
+→ Vercel: pintora-ai.vercel.app
+→ Custom: pintora.ai (после покупки домена)
+  </pre>
+
+</div>
+
+<nav class="level-nav">
+  <a href="level1.html">L1</a>
+  <a href="level2.html">L2</a>
+  <a href="level3.html">L3</a>
+  <a href="tasks.html" class="active">Tasks</a>
+</nav>
+
+</body>
+</html>
